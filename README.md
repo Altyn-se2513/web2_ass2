@@ -92,3 +92,8 @@ Server runs on `http://localhost:3000`.
 
 ## Reflection
 At first I thought splitting the code into folders (models, controllers, routes, middleware) was unnecessary for such a small project, but after doing it I saw that it is much easier to find and fix bugs when everything is in its own file. The hardest part for me was getting the middleware order right in app.js and figuring out validation edge cases — for example, my first version accepted "hello" as an email and returned 404 instead of 400 when the ID was "abc". Testing every bad case in Postman helped catch those things. Since data is stored in an array, everything resets when I restart the server, so the next logical step would be connecting a database like PostgreSQL.
+## How to run
+```bash
+npm install
+node app.js
+```
