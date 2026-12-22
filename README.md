@@ -46,6 +46,15 @@ Server runs on `http://localhost:3000`.
 | PUT | `/api/profiles/:id` | Update a profile (all fields required) | 200, 400, 404 |
 | DELETE | `/api/profiles/:id` | Delete a profile | 204, 400, 404 |
 
+## Description of steps
+1. Created the project with `npm init -y` and installed Express.
+2. Created `app.js`: it parses JSON with `express.json()`, connects routes and error handlers, and runs on port 3000.
+3. Created the model, which stores profiles in an array.
+4. Created `routes/profileRoutes.js` with `express.Router()`.
+5. Created the controller with CRUD functions and status codes.
+6. Added middleware: `validateId`, `validateProfile`, `notFound` and `errorHandler`.
+7. Tested valid and invalid requests in Postman. For the 500 test, I temporarily added an error to the code and then removed it.
+
 ## Screenshots (Postman)
 
 ### Step 1: GET all profiles (200)
