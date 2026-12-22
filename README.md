@@ -2,10 +2,10 @@
 
 Name: Altyn Abdinurova
 Group: SE-2513
-Course: Web 2
+Course: Web Technologies 2
 
 ## About
-This is a backend REST API for managing personal profiles, built with Node.js and Express.js. There is no frontend in this assignment — everything is tested through HTTP requests in Postman.
+This is a backend REST API for managing personal profiles built with Node.js and Express.js. There is no frontend here, so all endpoints, validation rules, and error handlers are tested directly through HTTP requests in Postman.
 
 ## Project structure
 ```text
@@ -26,7 +26,7 @@ web2_ass2/
 ```
 
 ## How to run
-1. Install packages:
+1. Install dependencies:
    ```bash
    npm install
    ```
@@ -34,7 +34,7 @@ web2_ass2/
    ```bash
    npm start
    ```
-Server runs on `http://localhost:3000`.
+The server runs on `http://localhost:3000`.
 
 ## Endpoints
 
@@ -47,13 +47,16 @@ Server runs on `http://localhost:3000`.
 | DELETE | `/api/profiles/:id` | Delete a profile | 204, 400, 404 |
 
 ## Description of steps
-1. Created the project with `npm init -y` and installed Express.
-2. Created `app.js`: it parses JSON with `express.json()`, connects routes and error handlers, and runs on port 3000.
-3. Created the model, which stores profiles in an array.
-4. Created `routes/profileRoutes.js` with `express.Router()`.
-5. Created the controller with CRUD functions and status codes.
-6. Added middleware: `validateId`, `validateProfile`, `notFound` and `errorHandler`.
-7. Tested valid and invalid requests in Postman. For the 500 test, I temporarily added an error to the code and then removed it.
+1. **Setup:** I initialized the project with `npm init -y`, installed `express`, and split the code into folders (`models`, `controllers`, `routes`, `middleware`, and `screen` for screenshots) instead of keeping everything in one file.
+2. **Server entry point (`app.js`):** Configured Express to parse JSON bodies using `express.json()`, mounted the `/api/profiles` routes, added `notFound` and `errorHandler` at the end of the middleware chain, and ran the server on port 3000.
+3. **Model (`models/profile.model.js`):** Created an in-memory array to store profile objects and simple functions to get, add, update, and delete them.
+4. **Routes (`routes/profileRoutes.js`):** Used `express.Router()` to connect `GET`, `POST`, `PUT`, and `DELETE` paths to the controller and attach validation middleware where needed.
+5. **Controller (`controllers/profile.controller.js`):** Wrote the CRUD logic and made sure each case returns the right HTTP status code (`200`, `201`, `204`, `400`, or `404`).
+6. **Middleware:**
+   - `validateId.js`: checks that `:id` is a valid number and returns `400` if someone passes something like `"abc"`.
+   - `validateProfile.js`: checks that required fields are present and that the email format is valid on `POST` and `PUT`.
+   - `errors.js`: handles broken JSON (`SyntaxError` -> `400`), unknown routes (`404`), and unexpected server errors (`500`).
+7. **Testing in Postman:** Tested every normal CRUD request and every error case in Postman, saving the screenshots in `screen/`. While checking step 9 (`GET /api/profiles/999`), I originally left a broken JSON body selected in Postman and got a `400`, so I switched Body to `none`, re-sent the request to get the proper `404 Profile not found`, and replaced `screen/09_not_found_id_404.png`. For the `500` error test, I temporarily threw an error in the code, took the screenshot, and removed it afterward.
 
 ## Screenshots (Postman)
 
@@ -91,9 +94,4 @@ Server runs on `http://localhost:3000`.
 ![Server error](screen/11_server_error_500.png)
 
 ## Reflection
-At first I thought splitting the code into folders (models, controllers, routes, middleware) was unnecessary for such a small project, but after doing it I saw that it is much easier to find and fix bugs when everything is in its own file. The hardest part for me was getting the middleware order right in app.js and figuring out validation edge cases — for example, my first version accepted "hello" as an email and returned 404 instead of 400 when the ID was "abc". Testing every bad case in Postman helped catch those things. Since data is stored in an array, everything resets when I restart the server, so the next logical step would be connecting a database like PostgreSQL.
-## How to run
-```bash
-npm install
-node app.js
-```
+At first I thought splitting the code into separate folders (`models`, `controllers`, `routes`, `middleware`) was overkill for a small project, but once I wired everything together it actually made debugging way easier. The hardest part for me was getting the middleware order right in `app.js` and catching validation edge cases — for example, my first version accepted `"hello"` as an email and returned `404` instead of `400` when the ID was `"abc"`. Testing every bad case in Postman caught those issues pretty quickly (including realizing I had left invalid JSON in the body during a `GET` request). Since data is stored in an array, it resets on every server restart, so the next logical step would be connecting a real database like PostgreSQL.
